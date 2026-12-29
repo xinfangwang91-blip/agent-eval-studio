@@ -1,0 +1,100 @@
+/* Reuse the existing V4 styles and colors for the course views. */
+#evalstudio .mix4 {
+  padding: 12px 17px;
+  display: grid;
+  gap: 6px;
+}
+#evalstudio .mix4 .row {
+  gap: 5px 12px;
+}
+#evalstudio .casePlan4 {
+  display: grid;
+  gap: 7px;
+  line-height: 1.7;
+}
+#evalstudio .casePlan4 h4:not(:first-child) {
+  margin-top: 6px;
+}
+#evalstudio .page-online .two > div {
+  display: grid;
+  gap: 7px;
+}
+#evalstudio .page-online .inner {
+  line-height: 1.7;
+}
+#evalstudio .page-gate .panel td:first-child {
+  min-width: 135px;
+}
+#evalstudio .page-gate .panel td:nth-child(3) {
+  min-width: 116px;
+}
+#evalstudio .page-gate .panel td:nth-child(2) {
+  min-width: 85px;
+}
+#evalstudio .page-gate .panel td {
+  overflow-wrap: anywhere;
+}
+#evalstudio .page-report .reportText4 {
+  grid-template-columns: 112px minmax(0, 1fr);
+}
+#evalstudio .page-calibrate [data-a^='blind:'] ~ [data-a^='blind:'] {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--edge);
+}
+#evalstudio .tracepanel3 details.stepProof4 {
+  padding: 7px 0;
+}
+#evalstudio .stepProof4 summary {
+  font-weight: 500;
+}
+#evalstudio .stepProof4 pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#evalstudio .decision4 .grow > div:last-child {
+  line-height: 1.6;
+}
+#evalstudio .page-report .reportControls4 {
+  gap: 10px 20px;
+}
+#evalstudio .courseFold4 {
+  padding: 8px 0;
+}
+#evalstudio .courseFold4 > summary {
+  padding-bottom: 5px;
+}
+#evalstudio .page-home .panel > .courseLink4 {
+  padding: 12px 18px;
+}
+#evalstudio .issueAgenda4 {
+  display: grid;
+  gap: 9px;
+}
+#evalstudio .issueAgenda4 label {
+  min-width: 0;
+}
+#evalstudio .rulePreview4 .note {
+  padding: 10px 12px;
+}
+#evalstudio .page-run .answerTop small {
+  overflow-wrap: anywhere;
+}
+@media print {
+  #evalstudio .page-report .courseFold4 > summary {
+    display: none;
+  }
+}
+#evalstudio .traceSample4 {
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--trace);
+  line-height: 1.8;
+  font-size: 13px;
+  max-height: 112px;
+  overflow: auto;
+}
+#evalstudio .stepProof4 summary i {
+  margin-right: 8px;
+}

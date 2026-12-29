@@ -1,0 +1,1940 @@
+#evalstudio {
+  color-scheme: light dark;
+  --paper: light-dark(#fff, #1b1e28);
+  --bg: light-dark(#f5f6f7, #12141b);
+  --ink: light-dark(#1c2026, #f5f6fa);
+  --sub: light-dark(#626873, #b2b9cf);
+  --line: light-dark(#e6e8eb, #34394d);
+  --edge: light-dark(#dce0e4, #43495f);
+  --accent: light-dark(#1d2128, #e6edf5);
+  --tint: light-dark(#eef2f7, #30305a);
+  --trace: light-dark(#f8f9fa, #23243b);
+  --chosen: light-dark(#b9c2cc, #6e71ba);
+  --green: light-dark(#087e62, #69dbc0);
+  --ok: light-dark(#eaf8f3, #163e36);
+  --red: light-dark(#c43b39, #ff9a97);
+  --bad: light-dark(#fff0ee, #50292e);
+  --orange: light-dark(#a36111, #f8c271);
+  --warn: light-dark(#fff6e5, #493621);
+  --purple: light-dark(#8242bc, #dfadff);
+  --violet: light-dark(#f5edff, #3e245b);
+  font:
+    14px/1.6 -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    'Microsoft YaHei',
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  text-align: left;
+  container: studio / inline-size;
+  isolation: isolate;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#evalstudio * {
+  box-sizing: border-box;
+}
+#evalstudio [hidden] {
+  display: none !important;
+}
+#evalstudio :is(h1, h2, h3, h4, p) {
+  margin: 0;
+  letter-spacing: 0;
+  line-height: 1.55;
+  color: inherit;
+}
+#evalstudio h1 {
+  font-size: 25px;
+  font-weight: 680;
+}
+#evalstudio h2 {
+  font-size: 20px;
+}
+#evalstudio h3 {
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#evalstudio h4 {
+  font-size: 14px;
+}
+#evalstudio :is(strong, b, h2, h3, h4) {
+  font-weight: 600;
+}
+#evalstudio svg {
+  flex: none;
+  vertical-align: middle;
+}
+#evalstudio small,
+#evalstudio .muted {
+  color: var(--sub);
+  font-size: 13px;
+}
+#evalstudio small {
+  display: block;
+  font-size: 12px;
+}
+#evalstudio button,
+#evalstudio input,
+#evalstudio select,
+#evalstudio textarea {
+  font: inherit;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+  margin: 0;
+  max-width: 100%;
+  min-width: 0;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  padding: 8px 11px;
+}
+#evalstudio :is(button, select, summary, label:has(input[type='checkbox']), input[type='checkbox']) {
+  cursor: pointer;
+}
+#evalstudio button {
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  transition:
+    background 0.12s,
+    border-color 0.12s,
+    color 0.12s;
+  overflow-wrap: anywhere;
+}
+#evalstudio button:hover:not(:disabled) {
+  color: var(--accent);
+  border-color: var(--chosen);
+  background: var(--trace);
+}
+#evalstudio button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#evalstudio button.primary {
+  background: #1d2128;
+  border-color: #1d2128;
+  color: white;
+  padding: 9px 16px;
+  font-size: 14px;
+  box-shadow: 0 2px 3px #1515190c;
+}
+#evalstudio button.primary:not(:disabled):hover {
+  background: #363b43;
+  color: white;
+  border-color: #363b43;
+}
+#evalstudio :is(.plain, .icon, .link, .dangerlink, .ref, .stage, .nav, .clause, .logentry) {
+  border-color: transparent;
+  background: transparent;
+}
+#evalstudio :is(.icon, .ref, .plain) {
+  color: var(--sub);
+  padding: 5px 7px;
+}
+#evalstudio .icon {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  padding: 0;
+}
+#evalstudio :is(.link, .dangerlink) {
+  color: var(--accent);
+  padding: 0;
+  font-size: inherit;
+  text-align: left;
+  justify-content: flex-start;
+}
+#evalstudio :is(.danger, .dangerlink, .error) {
+  color: var(--red);
+}
+#evalstudio input[type='checkbox'] {
+  appearance: auto;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  accent-color: #1d2128;
+  vertical-align: middle;
+  padding: 0;
+}
+#evalstudio textarea {
+  resize: vertical;
+}
+#evalstudio select {
+  font-size: 13px;
+  text-overflow: ellipsis;
+}
+#evalstudio :is(.stack, .field, .paper, .choices, .stats > div, .empty, .legend > div) {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+#evalstudio
+  :is(
+    .spread,
+    .row,
+    .check,
+    .search,
+    .saved,
+    header,
+    footer,
+    .top,
+    .foot,
+    .logo,
+    .project,
+    .branch,
+    .flow,
+    .tabs,
+    .scene,
+    .scene label,
+    .choices label,
+    .logentry,
+    .assignment
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+#evalstudio :is(.spread, .row, .check, header, footer, .top, .foot, .flow, .tabs, .assignment) {
+  flex-wrap: wrap;
+}
+#evalstudio :is(.spread, header, .top, .item, .project) {
+  justify-content: space-between;
+}
+#evalstudio .grow {
+  flex: 1;
+  min-width: 130px;
+}
+#evalstudio .badge {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 500;
+  font-size: 12px;
+  white-space: nowrap;
+  line-height: 1.65;
+  padding: 2px 8px;
+  border-radius: 6px;
+  color: var(--sub);
+  background: var(--bg);
+  vertical-align: middle;
+}
+#evalstudio :is(.blue, .soft, .demo) {
+  background: var(--tint);
+  color: var(--accent);
+  border-color: transparent;
+}
+#evalstudio :is(.red, .bad, .fail) {
+  color: var(--red);
+  background: var(--bad);
+  border-color: transparent;
+}
+#evalstudio :is(.green, .ok, .pass) {
+  color: var(--green);
+  background: var(--ok);
+  border-color: transparent;
+}
+#evalstudio :is(.orange, .warn) {
+  color: var(--orange);
+  background: var(--warn);
+}
+#evalstudio .purple {
+  color: var(--purple);
+  background: var(--violet);
+}
+#evalstudio :is(.pass, .fail, .soft) {
+  padding: 5px 9px;
+  font-size: 13px;
+  gap: 4px;
+  white-space: nowrap;
+}
+#evalstudio .shell {
+  display: grid;
+  grid-template-columns: 212px minmax(0, 1fr);
+  min-height: 100vh;
+}
+#evalstudio aside {
+  border-right: 1px solid var(--line);
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  padding: 0 15px 18px;
+  gap: 20px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+}
+#evalstudio .logo {
+  padding: 0 9px;
+  height: 66px;
+  font: 700 20px system-ui;
+  letter-spacing: -0.6px;
+}
+#evalstudio button.project {
+  padding: 10px;
+  justify-content: flex-start;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 600;
+}
+#evalstudio .project b {
+  background: var(--ok);
+  color: var(--green);
+  border-radius: 6px;
+  padding: 4px;
+  display: flex;
+}
+#evalstudio .project span {
+  flex: 1;
+  text-align: left;
+}
+#evalstudio nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+#evalstudio .nav-head {
+  font-size: 12px;
+  padding: 16px 12px 6px;
+  color: var(--sub);
+}
+#evalstudio .nav {
+  padding: 10px 12px;
+  justify-content: flex-start;
+  gap: 11px;
+  color: var(--sub);
+  font-size: 14px;
+}
+#evalstudio .nav.on {
+  background: var(--tint);
+  color: var(--accent);
+  font-weight: 600;
+}
+#evalstudio .nav .badge {
+  margin-left: auto;
+  border-radius: 20px;
+  padding: 0 7px;
+}
+#evalstudio .aside-end {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  display: grid;
+  padding-top: 12px;
+  gap: 3px;
+}
+#evalstudio .aside-end button {
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 8px 12px;
+}
+#evalstudio main {
+  min-width: 0;
+}
+#evalstudio .top {
+  padding: 14px 32px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 13px;
+}
+#evalstudio .top .muted + svg {
+  color: var(--sub);
+}
+#evalstudio .demo {
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+#evalstudio .saved {
+  display: flex;
+  gap: 5px;
+}
+#evalstudio .content {
+  max-width: 1330px;
+  padding: 25px 34px 36px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+#evalstudio .sub {
+  margin-top: 5px;
+}
+#evalstudio .steps {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 5%;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+#evalstudio .steps i {
+  flex: 1;
+  height: 1px;
+  background: var(--edge);
+}
+#evalstudio .stage {
+  font-size: 14px;
+  padding: 4px 0;
+  gap: 9px;
+}
+#evalstudio .stage b {
+  font-size: 13px;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  background: var(--bg);
+  border: 1px solid var(--edge);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+#evalstudio .stage:disabled {
+  color: var(--sub);
+  opacity: 0.85;
+}
+#evalstudio .current {
+  color: var(--accent);
+  font-weight: 600;
+}
+#evalstudio .current b {
+  background: #1d2128;
+  color: white;
+  border-color: #1d2128;
+  box-shadow: 0 0 0 4px var(--tint);
+}
+#evalstudio .past b {
+  border-color: transparent;
+  background: var(--ok);
+  color: var(--green);
+}
+#evalstudio .split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: 18px;
+}
+#evalstudio .panel,
+#evalstudio .foot {
+  min-width: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  box-shadow: 0 2px 5px #1b274905;
+}
+#evalstudio header,
+#evalstudio footer {
+  padding: 15px 21px;
+  border-bottom: 1px solid var(--line);
+  min-height: 59px;
+}
+#evalstudio .source header {
+  padding-block: 13px;
+}
+#evalstudio :is(.source, .select-scenes) header svg:not(button svg) {
+  color: var(--accent);
+}
+#evalstudio .paper {
+  padding: 18px 20px;
+  gap: 6px;
+}
+#evalstudio .paper strong {
+  font-size: 17px;
+  line-height: 1.5;
+}
+#evalstudio .paper > .row,
+#evalstudio .kicker {
+  padding: 0 10px;
+}
+#evalstudio .kicker {
+  font-weight: 600;
+  font-size: 13px;
+  margin: 7px 0 3px;
+}
+#evalstudio .clause {
+  padding: 8px 11px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 400;
+  text-align: left;
+  align-items: flex-start;
+  line-height: 1.7;
+}
+#evalstudio .clause.active {
+  background: var(--trace);
+}
+#evalstudio .clause.active:before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 6px;
+  background: var(--accent);
+}
+#evalstudio .clause.active b {
+  color: var(--accent);
+}
+#evalstudio .clause span {
+  color: var(--sub);
+}
+#evalstudio .inner {
+  padding: 18px 21px;
+  min-width: 0;
+}
+#evalstudio .scenes {
+  gap: 11px;
+  margin-top: 15px;
+}
+#evalstudio .scene,
+#evalstudio .item,
+#evalstudio .choices label {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 13px;
+  gap: 6px;
+}
+#evalstudio .scene label {
+  flex: 1;
+  align-items: flex-start;
+  gap: 12px;
+}
+#evalstudio .scene input {
+  margin-top: 3px;
+}
+#evalstudio .scene small,
+#evalstudio .branch small {
+  font-size: 13px;
+  margin-top: 3px;
+  line-height: 1.55;
+}
+#evalstudio .picked {
+  border-color: var(--chosen);
+  background: var(--trace);
+}
+#evalstudio .scene.focused {
+  border-color: var(--accent);
+}
+#evalstudio .ref {
+  font-size: 12px;
+  letter-spacing: 0.1px;
+  color: var(--accent);
+  background: var(--tint);
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+#evalstudio .dashed {
+  border-style: dashed;
+  width: 100%;
+  color: var(--sub);
+  padding: 10px;
+}
+#evalstudio .foot {
+  position: sticky;
+  bottom: 12px;
+  z-index: 2;
+  padding: 14px 20px;
+  box-shadow: 0 5px 18px #2634560b;
+}
+#evalstudio .foot .muted {
+  flex: 1;
+  min-width: 106px;
+}
+#evalstudio .foot b {
+  color: var(--accent);
+}
+#evalstudio .legend,
+#evalstudio .stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+#evalstudio .legend > div {
+  gap: 8px;
+  align-items: flex-start;
+}
+#evalstudio .assignment {
+  border-top: 1px solid var(--line);
+  padding: 16px 0 6px;
+  gap: 20px;
+}
+#evalstudio .assignment > .grow {
+  min-width: 180px;
+}
+#evalstudio .assignment p {
+  font-size: 13px;
+}
+#evalstudio .assignment > .grow + .row,
+#evalstudio .assignment > div:nth-child(2) {
+  min-width: 142px;
+}
+#evalstudio .assignment > div:last-child {
+  margin-left: auto;
+}
+#evalstudio .note {
+  padding: 12px 15px;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13px;
+  border-radius: 9px;
+}
+#evalstudio .note:not(.ok, .warn) {
+  background: var(--tint);
+  color: var(--accent);
+}
+#evalstudio .note > svg {
+  margin-top: 2px;
+}
+#evalstudio .empty {
+  align-items: center;
+  justify-content: center;
+  min-height: 310px;
+  padding: 28px;
+  text-align: center;
+}
+#evalstudio .empty > svg {
+  color: var(--accent);
+}
+#evalstudio .empty p {
+  color: var(--sub);
+}
+#evalstudio .tabs {
+  padding: 8px 16px 0;
+  border-bottom: 1px solid var(--line);
+  gap: 12px;
+}
+#evalstudio .tabs button {
+  border: 0;
+  border-radius: 0;
+  padding: 9px 7px 12px;
+  border-bottom: 2px solid transparent;
+  color: var(--sub);
+  font-size: 14px;
+  background: transparent;
+}
+#evalstudio .tabs button.active {
+  color: var(--accent);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+#evalstudio .search {
+  position: relative;
+  flex: 1;
+  min-width: min(225px, 100%);
+  max-width: 340px;
+  color: var(--sub);
+}
+#evalstudio .search svg {
+  position: absolute;
+  left: 10px;
+}
+#evalstudio .search input {
+  font-size: 13px;
+  padding-left: 32px;
+  width: 100%;
+}
+#evalstudio .scroll {
+  overflow-x: auto;
+  border-radius: 0 0 12px 12px;
+}
+#evalstudio table {
+  border-collapse: collapse;
+  width: 100%;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  line-height: 1.65;
+  color: inherit;
+  white-space: normal;
+  overflow-wrap: normal;
+}
+#evalstudio th,
+#evalstudio td {
+  padding: 13px 16px;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  background: transparent;
+  vertical-align: middle;
+  min-width: 62px;
+}
+#evalstudio th {
+  background: var(--bg);
+  color: var(--sub);
+  white-space: nowrap;
+  font-weight: 500;
+}
+#evalstudio tr:last-child td {
+  border: 0;
+}
+#evalstudio td:first-child {
+  min-width: 90px;
+}
+#evalstudio td:last-child {
+  min-width: 76px;
+}
+#evalstudio tr:hover td {
+  background: var(--trace);
+}
+#evalstudio td button:not(.link, .dangerlink) {
+  white-space: nowrap;
+}
+#evalstudio td .badge {
+  margin-block: 2px;
+}
+#evalstudio .track {
+  background: var(--bg);
+  border-radius: 6px;
+  height: 7px;
+}
+#evalstudio .track i {
+  display: block;
+  height: 100%;
+  background: #5755ef;
+  border-radius: 6px;
+  transition: width 0.18s;
+}
+#evalstudio .stats {
+  padding: 18px 22px;
+  border-top: 1px solid var(--line);
+}
+#evalstudio .stats > div {
+  padding-left: 18px;
+  gap: 1px;
+  border-left: 1px solid var(--line);
+}
+#evalstudio .stats > div:first-child {
+  border: 0;
+  padding: 0;
+}
+#evalstudio .stats strong {
+  font-size: 24px;
+}
+#evalstudio .stats > div:first-child strong {
+  color: var(--accent);
+}
+#evalstudio .logs {
+  max-height: 195px;
+  overflow: auto;
+  padding: 9px 16px;
+  background: var(--trace);
+  border-radius: 0 0 12px 12px;
+}
+#evalstudio .logentry {
+  width: 100%;
+  padding: 5px 8px;
+  text-align: left;
+  font-size: 13px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+#evalstudio .logentry small {
+  margin-left: auto;
+}
+#evalstudio .system {
+  color: var(--sub);
+  padding: 6px 8px;
+  font-size: 12px;
+}
+#evalstudio .paperOnly {
+  display: none;
+}
+#evalstudio dialog {
+  position: fixed;
+  margin: auto;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  padding: 0;
+  max-height: 90dvh;
+  width: min(540px, 95%);
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 24px 80px #0c122b36;
+  overflow: auto;
+}
+#evalstudio dialog.wide {
+  width: min(760px, 95%);
+}
+#evalstudio dialog::backdrop {
+  background: rgba(15, 19, 43, 0.39);
+  backdrop-filter: blur(2px);
+}
+#evalstudio dialog header,
+#evalstudio footer {
+  position: sticky;
+  background: var(--paper);
+  z-index: 3;
+}
+#evalstudio dialog header {
+  top: 0;
+}
+#evalstudio footer {
+  bottom: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  justify-content: flex-end;
+}
+#evalstudio .body {
+  padding: 20px 23px;
+  font-size: 14px;
+}
+#evalstudio .field {
+  font-size: 13px;
+  font-weight: 500;
+  gap: 6px;
+}
+#evalstudio .field :is(input, textarea, select) {
+  font-size: 14px;
+  font-weight: 400;
+  width: 100%;
+}
+#evalstudio .error:empty {
+  display: none;
+}
+#evalstudio .choices {
+  gap: 8px;
+  margin-top: 6px;
+  max-height: 238px;
+  overflow: auto;
+}
+#evalstudio .choices label {
+  gap: 12px;
+  padding: 10px 12px;
+}
+#evalstudio .choices label:has(:checked) {
+  background: var(--trace);
+  border-color: var(--chosen);
+}
+#evalstudio .choices label small {
+  display: inline;
+  margin-left: 6px;
+}
+#evalstudio .two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+#evalstudio :is(.old, .new, .bad) {
+  padding: 14px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+#evalstudio :is(.old, .new) small {
+  margin-bottom: 6px;
+}
+#evalstudio .old {
+  background: var(--bg);
+}
+#evalstudio .new {
+  background: var(--ok);
+  color: var(--green);
+}
+#evalstudio details {
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+}
+#evalstudio summary {
+  font-weight: 500;
+}
+#evalstudio details p {
+  padding-block: 10px;
+}
+#es-toast {
+  display: none;
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  border-radius: 9px;
+  background: #242842;
+  color: white;
+  z-index: 9;
+  font-size: 13px;
+}
+#es-toast.show {
+  display: block;
+}
+
+#evalstudio[data-mode='inline'] .shell {
+  min-height: 0;
+}
+#evalstudio[data-mode='inline'] aside {
+  height: auto;
+  position: static;
+}
+#evalstudio[data-mode='inline'] .foot {
+  position: static;
+}
+#evalstudio[data-mode='inline'] .top {
+  padding-right: 96px;
+}
+#evalstudio[data-mode='inline'] dialog {
+  max-height: 90%;
+  position: absolute;
+  top: 20px;
+  bottom: auto;
+}
+@container studio (max-width:1180px) {
+  #evalstudio .shell {
+    grid-template-columns: 178px minmax(0, 1fr);
+  }
+  #evalstudio aside {
+    padding: 0 10px 16px;
+    gap: 15px;
+  }
+  #evalstudio .logo {
+    font-size: 18px;
+    padding: 0 5px;
+  }
+  #evalstudio .content {
+    padding: 20px;
+    gap: 14px;
+  }
+  #evalstudio .top {
+    padding: 13px 20px;
+  }
+  #evalstudio .split {
+    gap: 13px;
+  }
+  #evalstudio .steps {
+    gap: 12px;
+    padding-inline: 4%;
+  }
+  #evalstudio :is(header, .inner, .paper) {
+    padding: 14px;
+  }
+  #evalstudio .scene {
+    padding: 10px;
+    gap: 4px;
+  }
+  #evalstudio .scene label {
+    gap: 8px;
+  }
+  #evalstudio .nav {
+    padding-inline: 9px;
+  }
+  #evalstudio th,
+  #evalstudio td {
+    padding: 11px;
+  }
+}
+@container studio (max-width:960px) {
+  #evalstudio .shell {
+    display: block;
+  }
+  #evalstudio aside {
+    height: auto;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  #evalstudio .logo {
+    height: 38px;
+    padding: 0;
+    font-size: 17px;
+  }
+  #evalstudio .project {
+    margin-right: auto;
+    max-width: 50%;
+  }
+  #evalstudio button.project {
+    padding: 5px 9px;
+  }
+  #evalstudio .aside-end {
+    display: flex;
+    padding: 0;
+    border: 0;
+    gap: 2px;
+  }
+  #evalstudio .aside-end button {
+    padding: 7px;
+    gap: 5px;
+  }
+  #evalstudio nav {
+    order: 3;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  #evalstudio .nav-head,
+  #evalstudio .top,
+  #evalstudio .nav .badge {
+    display: none;
+  }
+  #evalstudio .nav {
+    font-size: 13px;
+    gap: 5px;
+    padding: 6px 9px;
+  }
+  #evalstudio .content {
+    padding: 15px;
+  }
+  #evalstudio .steps {
+    padding: 9px 15px;
+  }
+  #evalstudio .scene {
+    padding: 10px 7px;
+  }
+  #evalstudio .scene small {
+    font-size: 12px;
+  }
+  #evalstudio .clause {
+    padding: 7px 9px;
+  }
+  #evalstudio .stats strong {
+    font-size: 21px;
+  }
+}
+@container studio (max-width:740px) {
+  #evalstudio .split {
+    grid-template-columns: 1fr;
+  }
+  #evalstudio .stage > svg {
+    display: none;
+  }
+  #evalstudio .steps {
+    gap: 8px;
+  }
+  #evalstudio .stage {
+    gap: 7px;
+    font-size: 13px;
+  }
+  #evalstudio .clause:not(.active) span {
+    display: none;
+  }
+  #evalstudio .paper {
+    gap: 0;
+  }
+  #evalstudio .scene {
+    padding: 13px;
+  }
+  #evalstudio .aside-end button {
+    font-size: 12px;
+  }
+  #evalstudio .stage b {
+    width: 21px;
+    height: 21px;
+  }
+  #evalstudio .stats,
+  #evalstudio .legend {
+    grid-template-columns: 1fr 1fr;
+  }
+  #evalstudio .stats > div:nth-child(3) {
+    border: none;
+    padding: 0;
+  }
+  #evalstudio .flow-grid > .panel:first-child .stack {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  #evalstudio .tabs {
+    gap: 4px;
+  }
+}
+@container studio (max-width:540px) {
+  #evalstudio aside {
+    padding: 10px;
+    gap: 8px;
+  }
+  #evalstudio .logo {
+    font-size: 15px;
+    gap: 5px;
+  }
+  #evalstudio .logo svg {
+    width: 24px;
+  }
+  #evalstudio .nav {
+    padding: 6px 8px;
+  }
+  #evalstudio .nav svg {
+    display: none;
+  }
+  #evalstudio .aside-end {
+    order: 4;
+    margin: 0;
+  }
+  #evalstudio .aside-end button {
+    padding: 2px 6px;
+  }
+  #evalstudio .content {
+    padding: 12px 9px;
+  }
+  #evalstudio h1 {
+    font-size: 21px;
+  }
+  #evalstudio .head {
+    gap: 6px;
+  }
+  #evalstudio .head .row {
+    gap: 5px;
+  }
+  #evalstudio .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    padding: 9px 3px;
+  }
+  #evalstudio .steps i {
+    display: none;
+  }
+  #evalstudio .stage {
+    flex-direction: column;
+    font-size: 12px;
+  }
+  #evalstudio .two,
+  #evalstudio .flow-grid > .panel:first-child .stack {
+    grid-template-columns: 1fr;
+  }
+  #evalstudio .foot {
+    padding: 11px;
+    bottom: 2px;
+  }
+  #evalstudio .foot .primary {
+    width: 100%;
+  }
+  #evalstudio .flow {
+    flex-direction: column;
+  }
+  #evalstudio .flow > div {
+    width: 100%;
+  }
+  #evalstudio .flow svg {
+    transform: rotate(90deg);
+  }
+  #evalstudio .scene {
+    padding: 10px 7px;
+  }
+  #evalstudio .scene small {
+    font-size: 12px;
+  }
+  #evalstudio .paper,
+  #evalstudio .inner,
+  #evalstudio .body {
+    padding: 12px;
+  }
+  #evalstudio .branch {
+    padding: 8px;
+  }
+  #evalstudio .check {
+    flex-wrap: nowrap;
+  }
+  #evalstudio .project {
+    font-size: 12px;
+  }
+  #evalstudio .stats {
+    padding: 13px;
+  }
+  #evalstudio .head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  #evalstudio .tabs button {
+    font-size: 13px;
+  }
+}
+
+#evalstudio {
+  --blueink: light-dark(#365cb4, #abc5ff);
+  --pale: light-dark(#edf3ff, #263a5d);
+  --wire: light-dark(#a8b3c3, #788397);
+  background: var(--paper);
+}
+#evalstudio aside {
+  background: var(--bg);
+  gap: 12px;
+}
+#evalstudio .logo {
+  height: 63px;
+  letter-spacing: -0.7px;
+}
+#evalstudio .project b {
+  background: var(--pale);
+  color: var(--blueink);
+}
+#evalstudio button.project {
+  padding: 9px;
+  gap: 7px;
+  font-size: 13px;
+}
+#evalstudio .nav {
+  color: var(--ink);
+  font-weight: 400;
+  padding-block: 9px;
+}
+#evalstudio .nav svg {
+  color: var(--sub);
+}
+#evalstudio .nav.on {
+  box-shadow: 0 1px 3px #1118270b;
+  background: var(--paper);
+  border-color: var(--line);
+  color: var(--ink);
+}
+#evalstudio .nav.on svg {
+  color: var(--ink);
+}
+#evalstudio .nav-head {
+  padding-block: 13px 5px;
+}
+#evalstudio .content {
+  max-width: 1710px;
+  gap: 17px;
+}
+#evalstudio .top {
+  padding-block: 12px;
+}
+#evalstudio button.demo {
+  background: var(--bg);
+  color: var(--sub);
+}
+#evalstudio .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#evalstudio small:empty {
+  display: none;
+}
+#evalstudio h1 {
+  font-size: 23px;
+}
+#evalstudio h1 + small:not(:empty) {
+  font-size: 13px;
+  margin-top: 4px;
+}
+#evalstudio .panel {
+  border-radius: 10px;
+  box-shadow: none;
+}
+#evalstudio :is(.panel, .steps) + .panel {
+  min-width: 0;
+}
+#evalstudio .badge {
+  border-radius: 5px;
+}
+#evalstudio .badge.blue {
+  background: var(--pale);
+  color: var(--blueink);
+}
+#evalstudio .soft {
+  background: var(--bg);
+  color: var(--ink);
+}
+#evalstudio .plain {
+  color: var(--sub);
+}
+#evalstudio .link {
+  color: var(--blueink);
+}
+#evalstudio button,
+#evalstudio select,
+#evalstudio input {
+  border-radius: 7px;
+}
+#evalstudio .stats strong {
+  font-size: 22px;
+}
+#evalstudio .track i {
+  background: var(--ink);
+}
+#evalstudio .agentMark {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+#evalstudio .agentMark svg {
+  width: 19px;
+  height: 19px;
+}
+#evalstudio .tint0 {
+  background: var(--pale);
+  color: var(--blueink);
+}
+#evalstudio .tint1 {
+  background: var(--violet);
+  color: var(--purple);
+}
+#evalstudio .tint2 {
+  background: var(--warn);
+  color: var(--orange);
+}
+#evalstudio .agentName {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  white-space: normal;
+}
+#evalstudio .agentName .link {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink);
+  line-height: 1.45;
+  display: block;
+}
+#evalstudio .agentName strong {
+  margin-left: auto;
+  font-size: 17px;
+  color: var(--ink);
+}
+#evalstudio .results {
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  min-width: 0;
+  overflow: hidden;
+}
+#evalstudio .results .scroll {
+  border-radius: 0;
+}
+#evalstudio .results table {
+  min-width: 710px;
+  table-layout: fixed;
+}
+#evalstudio .results.cols1 table {
+  min-width: 490px;
+}
+#evalstudio .results :is(th, td) {
+  border-right: 1px solid var(--line);
+  padding: 0;
+  width: 290px;
+  vertical-align: top;
+}
+#evalstudio .results :is(th, td):first-child {
+  width: 216px;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--paper);
+}
+#evalstudio .results.cols2 :is(th, td):first-child {
+  width: 24%;
+}
+#evalstudio .results.cols2 :is(th, td):not(:first-child) {
+  width: 38%;
+}
+#evalstudio .results :is(th, td):last-child {
+  border-right: none;
+}
+#evalstudio .results thead th,
+#evalstudio .results thead th:first-child {
+  padding: 13px 16px;
+  background: var(--bg);
+  vertical-align: middle;
+}
+#evalstudio .results :is(.query, button.answer) {
+  padding: 13px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  line-height: 1.55;
+  white-space: normal;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+#evalstudio .results .query small {
+  font-size: 12px;
+}
+#evalstudio .query .link {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+}
+#evalstudio .query div {
+  color: var(--sub);
+}
+#evalstudio .results button.answer {
+  width: 100%;
+  height: 100%;
+  min-height: 88px;
+  justify-content: flex-start;
+  border-radius: 0;
+  border: 0;
+  text-align: left;
+  color: var(--ink);
+  font-weight: 400;
+  background: transparent;
+  gap: 7px;
+}
+#evalstudio .results button.answer:hover {
+  background: var(--tint);
+}
+#evalstudio .answerTop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#evalstudio .answerTop small:last-child {
+  margin-left: auto;
+}
+#evalstudio .answerTop .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+#evalstudio .answerTop .badge:first-child:before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+}
+#evalstudio .reason {
+  font-size: 12px;
+  color: var(--orange);
+}
+#evalstudio .negative {
+  color: var(--red);
+}
+#evalstudio .results.tight :is(.query, button.answer) {
+  padding-block: 7px;
+  min-height: 62px;
+  gap: 2px;
+}
+#evalstudio .results.tight :is(.query div, .snippet, .reason) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+}
+#evalstudio .results td > .badge {
+  margin: 16px;
+}
+#evalstudio .ruleLayout {
+  display: grid;
+  grid-template-columns: minmax(170px, 25%) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+#evalstudio .ruleMenu {
+  display: grid;
+  padding: 8px;
+  gap: 4px;
+}
+#evalstudio .ruleMenu button {
+  border: 0;
+  justify-content: start;
+  text-align: left;
+  padding: 11px;
+}
+#evalstudio .ruleMenu button.on {
+  background: var(--bg);
+  font-weight: 600;
+}
+#evalstudio :is(.ruleRow, .pathEdit, .judgement) {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  font-size: 13px;
+}
+#evalstudio :is(.judgement, .ruleRow) p {
+  font-size: 14px;
+}
+#evalstudio :is(.judgement, .ruleRow) small {
+  font-size: 13px;
+}
+#evalstudio .ruleRow .spread .row {
+  gap: 7px;
+}
+#evalstudio pre {
+  padding: 14px;
+  border-radius: 9px;
+  white-space: pre-wrap;
+  background: var(--bg);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+#evalstudio .mapHeader {
+  padding: 15px 18px;
+}
+#evalstudio .canvas {
+  background-color: var(--trace);
+  background-image: radial-gradient(var(--edge) 0.85px, transparent 0.85px);
+  background-size: 15px 15px;
+  overflow: auto;
+  border-block: 1px solid var(--line);
+}
+#evalstudio .map {
+  padding: 18px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+#evalstudio .trunks,
+#evalstudio .forks {
+  display: flex;
+  position: relative;
+  width: 100%;
+}
+#evalstudio .trunks {
+  --space: calc(50% / var(--lanes));
+}
+#evalstudio .forks {
+  --space: calc(50% / var(--ways));
+}
+#evalstudio :is(.trunks, .forks):before,
+#evalstudio :is(.trunks, .forks):after {
+  content: '';
+  position: absolute;
+  left: var(--space);
+  right: var(--space);
+  height: 1.5px;
+  background: var(--wire);
+  top: 0;
+}
+#evalstudio :is(.trunks, .forks):after {
+  top: auto;
+  bottom: 0;
+}
+#evalstudio :is(.lane, .arm) {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+#evalstudio .arm {
+  padding: 0 3px;
+}
+#evalstudio .lane {
+  padding: 0 5px;
+}
+#evalstudio .stem {
+  position: relative;
+  width: 1.5px;
+  height: 21px;
+  flex: none;
+  background: var(--wire);
+}
+#evalstudio .stem.flexStem {
+  flex: 1;
+  min-height: 17px;
+}
+#evalstudio .stem:not(.nohead):after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 4px solid transparent;
+  border-top: 6px solid var(--wire);
+  border-bottom: 0;
+}
+#evalstudio .node {
+  min-width: 0;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 8px 11px;
+  box-shadow: 0 1px 3px #12214c0b;
+  max-width: 96%;
+  color: var(--ink);
+  gap: 9px;
+}
+#evalstudio .node:hover {
+  box-shadow: 0 2px 8px #11182715;
+  border-color: var(--blueink);
+}
+#evalstudio .node .badge {
+  font-size: 11px;
+  padding: 1px 6px;
+}
+#evalstudio .node.hub {
+  border-radius: 30px;
+  background: var(--ink);
+  color: var(--paper);
+  padding-inline: 18px;
+}
+#evalstudio .node.hub small {
+  color: var(--paper);
+}
+#evalstudio .node.parent {
+  font-weight: 600;
+  border-color: var(--chosen);
+  min-width: 62%;
+}
+#evalstudio .node.join {
+  font-size: 12px;
+  border-radius: 20px;
+}
+#evalstudio .arm .node {
+  flex: 1;
+  flex-direction: column;
+  padding: 8px 4px;
+  font-size: 12px;
+  gap: 6px;
+  width: 100%;
+  border-top: 2px solid var(--blueink);
+}
+#evalstudio .arm .exception {
+  border-top-color: var(--purple);
+}
+#evalstudio .arm .gap {
+  background: var(--warn);
+  border: 1px dashed var(--orange);
+  color: var(--orange);
+}
+#evalstudio .arm .gap .badge {
+  background: var(--paper);
+}
+#evalstudio .node:hover:not(:disabled) {
+  color: var(--ink);
+}
+#evalstudio .node.hub:hover small {
+  color: var(--sub);
+}
+#evalstudio aside {
+  overflow-y: auto;
+}
+#evalstudio .logo {
+  flex: none;
+}
+#evalstudio .top b {
+  font-size: 13px;
+}
+#evalstudio input[type='checkbox'] {
+  accent-color: var(--ink);
+}
+#evalstudio .content .stats {
+  padding-block: 18px;
+}
+@container studio (max-width:1180px) {
+  #evalstudio .content {
+    padding: 20px;
+    gap: 14px;
+  }
+  #evalstudio .agentName {
+    gap: 6px;
+  }
+  #evalstudio .agentName .link {
+    font-size: 13px;
+  }
+  #evalstudio .agentName strong {
+    font-size: 15px;
+  }
+  #evalstudio .results :is(.query, button.answer),
+  #evalstudio .results thead th,
+  #evalstudio .results thead th:first-child {
+    padding: 11px;
+  }
+  #evalstudio button.project {
+    gap: 5px;
+    padding-inline: 6px;
+  }
+  #evalstudio .search {
+    min-width: 185px;
+  }
+}
+@container studio (max-width:960px) {
+  #evalstudio aside {
+    gap: 6px 14px;
+  }
+  #evalstudio .logo {
+    height: 40px;
+  }
+  #evalstudio .nav {
+    padding: 6px 9px;
+  }
+  #evalstudio .aside-end {
+    margin-left: auto;
+  }
+  #evalstudio .content {
+    padding: 15px;
+  }
+}
+@container studio (max-width:700px) {
+  #evalstudio .ruleLayout {
+    grid-template-columns: 1fr;
+  }
+  #evalstudio .ruleMenu {
+    display: flex;
+    overflow: auto;
+  }
+  #evalstudio .ruleMenu button {
+    flex: none;
+  }
+  #evalstudio .results :is(th, td):first-child {
+    position: static;
+  }
+  #evalstudio .content {
+    padding: 10px;
+  }
+  #evalstudio .top {
+    padding: 5px;
+  }
+  #evalstudio .mapHeader {
+    padding: 11px;
+  }
+  #evalstudio .agentMark {
+    width: 25px;
+    height: 25px;
+  }
+  #evalstudio .results .scroll {
+    scroll-snap-type: x proximity;
+  }
+  #evalstudio .results th {
+    scroll-snap-align: start;
+  }
+  #evalstudio .assignment {
+    gap: 9px;
+  }
+}
+@media print {
+  #evalstudio .shell {
+    display: block;
+  }
+  #evalstudio .content {
+    display: block;
+  }
+  #evalstudio :is(aside, .top, #es-toast, .content > .spread:first-child button) {
+    display: none;
+  }
+  #evalstudio .panel {
+    margin-bottom: 12px;
+  }
+  #evalstudio {
+    color-scheme: light;
+    zoom: 0.8;
+  }
+  #evalstudio tr {
+    break-inside: avoid;
+  }
+}
+
+/* Local archive, source documents and larger project maps */
+#evalstudio .yBanner {
+  display: grid;
+  gap: 6px;
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+#evalstudio .transcript {
+  white-space: pre-wrap;
+  line-height: 1.72;
+  overflow-wrap: anywhere;
+}
+#evalstudio .transcript > small:first-child {
+  display: block;
+  margin-bottom: 6px;
+}
+#evalstudio .reader pre {
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-top: 10px;
+  word-break: break-word;
+}
+#evalstudio .reader summary {
+  font-weight: 600;
+}
+#evalstudio .results:not(.tight) :is(.query div, .snippet, .reason) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+#evalstudio .results:not(.tight) .reason {
+  -webkit-line-clamp: 2;
+}
+#evalstudio .results .agentName div {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#evalstudio .results .agentName small {
+  white-space: normal;
+}
+#evalstudio .yMap {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--trace);
+  background-image: radial-gradient(var(--edge) 0.85px, transparent 0.85px);
+  background-size: 15px 15px;
+  border-top: 1px solid var(--line);
+}
+#evalstudio .yNode {
+  font-size: 13px;
+  line-height: 1.55;
+  border-radius: 9px;
+  min-width: 0;
+  white-space: normal;
+  box-shadow: 0 1px 3px #1424530d;
+  gap: 9px;
+  padding: 10px 12px;
+}
+#evalstudio .yNode.mainNode {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 25px;
+  padding: 9px 18px;
+}
+#evalstudio .yNode:hover {
+  border-color: var(--blueink);
+}
+#evalstudio .yNode.mainNode:hover {
+  color: var(--paper);
+  opacity: 0.9;
+}
+#evalstudio .yRoute {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  position: relative;
+  padding-block: 22px;
+}
+#evalstudio .yRoute:before {
+  content: '';
+  position: absolute;
+  inset: 0 50% 0 auto;
+  width: 2px;
+  background: var(--wire);
+}
+#evalstudio .yLane {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(150px, 23%) 16px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  background: var(--paper);
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+#evalstudio .yLane > div:first-child {
+  display: grid;
+  gap: 8px;
+}
+#evalstudio .yLane > svg {
+  color: var(--sub);
+}
+#evalstudio .yNode.sourceNode {
+  border-color: var(--chosen);
+  background: var(--tint);
+  justify-content: space-between;
+  text-align: left;
+}
+#evalstudio .yLeaves {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+#evalstudio .yLeaves .yNode {
+  border-top: 2px solid var(--blueink);
+  flex-direction: column;
+  align-items: start;
+  justify-content: space-between;
+  text-align: left;
+}
+#evalstudio .yLeaves .exceptNode {
+  border-top-color: var(--purple);
+}
+#evalstudio .yNode .badge {
+  font-size: 11px;
+}
+@container studio (max-width:1170px) {
+  #evalstudio .yLeaves {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container studio (max-width:960px) {
+  #evalstudio .top:has([data-a='yarchive']) {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+@container studio (max-width:680px) {
+  #evalstudio .yLane {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 10px;
+  }
+  #evalstudio .yMap {
+    padding: 10px;
+  }
+  #evalstudio .yLane > svg {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+  #evalstudio .yNode {
+    padding: 9px;
+  }
+  #evalstudio .top:has([data-a='yarchive']) > div:first-child {
+    display: none;
+  }
+}
+
+#evalstudio .yReading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 11px;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+#evalstudio .reader .yReading {
+  padding-block: 14px;
+}
+#evalstudio .yReading .scroll {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  min-width: 0;
+}
+#evalstudio .yReading table {
+  font-size: 13px;
+  min-width: 0;
+}
+#evalstudio .yReading :is(td, th) {
+  white-space: normal;
+  padding: 9px 10px;
+  min-width: 74px;
+}
+#evalstudio .yReading code {
+  background: var(--bg);
+  font-size: 0.96em;
+}
+#evalstudio .yReading b {
+  font-size: inherit;
+}
+#evalstudio .yReading h4 {
+  margin-top: 6px;
+}
+
+#evalstudio .yLeaves .yNode small {
+  font-size: 12px;
+  display: block;
+  flex: 1;
+}
+#evalstudio .yLeaves .yNode b {
+  font-size: 13px;
+}

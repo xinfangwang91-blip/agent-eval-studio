@@ -1,0 +1,499 @@
+/* Execution setup, direct rule editing and report details. */
+#evalstudio #findList4 {
+  display: grid;
+  gap: 6px;
+}
+#evalstudio dialog.workDialog4 {
+  width: min(1000px, 96vw);
+  max-height: 94dvh;
+}
+#evalstudio dialog.workDialog4 header {
+  min-height: 58px;
+  padding: 11px 24px;
+}
+#evalstudio dialog.workDialog4 header h3 {
+  font-size: 19px;
+  letter-spacing: -0.5px;
+}
+#evalstudio dialog.workDialog4 footer {
+  min-height: 62px;
+  padding: 10px 22px;
+}
+#evalstudio dialog.workDialog4 footer .primary {
+  padding: 10px 23px;
+  border: 0;
+}
+#evalstudio dialog.workDialog4 .footInfo4 {
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+#evalstudio .workDialog4 .body {
+  padding: 0;
+}
+#evalstudio .workGrid4 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.74fr) minmax(300px, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+#evalstudio .workMain4 {
+  padding: 19px 17px 15px 24px;
+  display: grid;
+  gap: 17px;
+  min-width: 0;
+}
+#evalstudio .workMain4 > div {
+  min-width: 0;
+}
+#evalstudio .workSide4 {
+  margin: 14px 14px 14px 0;
+  padding: 21px 23px;
+  background: var(--bg);
+  position: sticky;
+  top: 74px;
+  border-radius: 12px;
+  min-width: 0;
+  max-height: calc(94dvh - 156px);
+  overflow: auto;
+  align-self: start;
+}
+#evalstudio .workDialog4 :is(.two, .taskFields4) {
+  align-items: end;
+}
+#evalstudio .workDialog4 :is(input:not([type='checkbox']), select) {
+  height: 37px;
+  padding-block: 5px;
+  font-size: 13px;
+}
+#evalstudio .workDialog4 .field {
+  gap: 5px;
+  font-size: 13px;
+}
+#evalstudio .workDialog4 .field .link {
+  font-size: 12px;
+  padding: 0 2px;
+}
+#evalstudio .workDialog4 .objects4 .field {
+  flex-direction: row;
+  align-items: center;
+  font-weight: 400;
+  color: var(--sub);
+  white-space: nowrap;
+  gap: 8px;
+}
+#evalstudio .workDialog4 .objects4 select {
+  font-size: 12px;
+  border-radius: 8px;
+  width: auto;
+  max-width: 225px;
+  height: 32px;
+}
+#evalstudio .workDialog4 .choices.pickAgents4 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 9px;
+  max-height: 181px;
+}
+#evalstudio .workDialog4 .choices.pickAgents4 label {
+  gap: 7px;
+  padding: 8px 9px;
+  min-width: 0;
+  font-size: 13px;
+  cursor: pointer;
+  border: 1px solid var(--edge);
+}
+#evalstudio .workDialog4 .choices.pickAgents4 label:has(input:checked) {
+  background: #f3f8ff;
+  border-color: var(--chosen);
+}
+#evalstudio .workDialog4 .pickAgents4 label:hover {
+  border-color: var(--chosen);
+}
+#evalstudio .workDialog4 .pickAgents4 b {
+  font-weight: 500;
+}
+#evalstudio .workDialog4 .pickAgents4 small {
+  display: block;
+  font-size: 11px;
+  margin-left: 0;
+}
+#evalstudio .workDialog4 .taskFields4:not(.two) {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 13px;
+}
+#evalstudio .workDialog4 .extra4 {
+  background: transparent;
+  padding: 11px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+#evalstudio .workDialog4 .extra4 summary {
+  font-weight: 500;
+}
+#evalstudio .workDialog4 .extra4 summary span {
+  float: right;
+  font-weight: 400;
+  color: var(--sub);
+  font-size: 12px;
+}
+#evalstudio .workDialog4 #trialBox .choices {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+#evalstudio .workDialog4 #trialBox label {
+  font-size: 12px;
+  padding: 7px;
+}
+#evalstudio .workDialog4 #forecast4 {
+  display: grid;
+  gap: 4px;
+}
+#evalstudio .workDialog4 #match3 {
+  display: grid;
+  gap: 12px;
+  padding: 14px 0 0;
+  margin-top: 14px;
+  border: none;
+  border-top: 1px solid var(--edge);
+  border-radius: 0;
+  background: none;
+}
+#evalstudio .workDialog4 .totalDesk4 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font: 600 32px/1.2 system-ui;
+  letter-spacing: -1px;
+  margin: 5px 0;
+}
+#evalstudio .totalDesk4 small {
+  letter-spacing: normal;
+}
+#evalstudio .workDialog4 .matchRow4 {
+  display: grid;
+  gap: 6px;
+}
+#evalstudio .workDialog4 .matchRow4 b {
+  font-weight: 500;
+}
+#evalstudio .workDialog4 .matchRow4 .gauge4 {
+  height: 7px;
+  border-radius: 4px;
+  background: #e4e7ec;
+  overflow: hidden;
+}
+#evalstudio .workDialog4 .matchRow4 .gauge4 > div {
+  width: var(--level);
+  height: 100%;
+  background: var(--plot);
+}
+#evalstudio .workDialog4 .judgeInfo4 {
+  display: grid;
+  gap: 4px;
+  margin-top: 3px;
+}
+#evalstudio .workDialog4 .judgeInfo4 h4 {
+  font-size: 13px;
+}
+@media (max-height: 790px) and (min-width: 961px) {
+  #evalstudio .workMain4 {
+    gap: 12px;
+  }
+}
+#evalstudio .editorDesk4 .workMain4 {
+  gap: 13px;
+  align-content: start;
+}
+#evalstudio .editorDesk4 .workMain4 > .spread b {
+  font-size: 15px;
+}
+#evalstudio .editorDesk4 .workSide4 {
+  min-height: 360px;
+}
+#evalstudio .editorDesk4 .opLine4 {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+}
+#evalstudio .opLine4 .field {
+  flex: 1;
+}
+#evalstudio .opLine4 .field:has([name='expected']) {
+  flex: 2.25;
+}
+#evalstudio .editorDesk4 details[open] summary {
+  margin-bottom: 10px;
+}
+#evalstudio .editorDesk4 .extra4 {
+  padding: 9px 0 0;
+}
+#evalstudio .rulePreview4,
+#evalstudio #ruleDelta4,
+#evalstudio .splitFields4,
+#evalstudio .changeCard4 {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+#evalstudio .editorDesk4 .rulePreview4 {
+  align-content: stretch;
+  display: flex;
+  flex-direction: column;
+}
+#evalstudio .editorDesk4 .resetRow4 {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+}
+#evalstudio .editorDesk4 .changeCard4 {
+  gap: 6px;
+  padding: 13px 15px;
+  border-radius: 9px;
+  background: white;
+  line-height: 1.6;
+}
+#evalstudio .editorDesk4 .changeCard4 small {
+  font-size: 12px;
+}
+#evalstudio .editorDesk4 .changeCard4 small:not(:first-child) {
+  margin-top: 7px;
+}
+#evalstudio .editorDesk4 .changeCard4 del {
+  color: var(--sub);
+  text-decoration-color: #adb0b5;
+}
+#evalstudio .editorDesk4 .changeCard4 ins {
+  color: var(--blueink);
+  text-decoration: none;
+  font-weight: 550;
+}
+#evalstudio .savedRule4 {
+  border-radius: 12px;
+  background: #fff;
+  padding: 11px 18px;
+  color: var(--accent);
+}
+#evalstudio .editorDesk4 .workSide4 .note:not(.warn) {
+  background: var(--paper);
+}
+#evalstudio .workMain4 .splitFields4 {
+  min-width: 0;
+}
+
+#evalstudio .reportCompare4 {
+  padding: 12px 18px;
+  display: grid;
+  gap: 5px;
+}
+#evalstudio .reportCompare4 .spread {
+  gap: 8px;
+}
+#evalstudio .reportCompare4 .row {
+  gap: 9px;
+}
+#evalstudio .reportCompare4 button {
+  padding: 3px 7px;
+}
+#evalstudio .reportCompare4 .link {
+  font-size: 13px;
+}
+#evalstudio .reportCompare4 select {
+  max-width: 249px;
+}
+#evalstudio .reportControls4 {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--edge);
+}
+#evalstudio .reportControls4 button {
+  border: 0;
+  border-radius: 0;
+  padding: 6px 0 11px;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  font-size: 14px;
+  background: transparent;
+  color: var(--sub);
+}
+#evalstudio .reportControls4 .currentDesk4 {
+  border-color: currentColor;
+  color: var(--ink);
+  font-weight: 600;
+}
+#evalstudio .reportControls4 .badge {
+  padding: 0 6px;
+  color: inherit;
+  background: #17213f0a;
+}
+#evalstudio .page-report {
+  gap: 13px;
+}
+#evalstudio .page-report .metrics4 .stat4 {
+  padding-block: 11px;
+}
+#evalstudio .page-report .decision4 {
+  padding-block: 12px;
+}
+#evalstudio .issueList4 .taskLine4:hover {
+  background: var(--trace);
+}
+#evalstudio .issueList4 .taskLine4 .link {
+  text-align: left;
+}
+#evalstudio .page-report .taskLine4 {
+  padding-block: 13px;
+}
+#evalstudio .page-report .issueList4 > .spread {
+  padding-block: 9px;
+}
+#evalstudio .page-rules .panel td:first-child button {
+  text-align: left;
+}
+#evalstudio .page-rules .panel td:last-child {
+  width: 100px;
+}
+#evalstudio .reportBody4,
+#evalstudio .printHeading4 {
+  display: none;
+}
+#evalstudio .reportBody4.isShown4 {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+#evalstudio .reportBody4 .panel {
+  overflow: hidden;
+}
+#evalstudio .taskLine4 {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 86px auto;
+  gap: 15px;
+  align-items: center;
+  justify-items: start;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--line);
+}
+#evalstudio .issueList4 > .spread {
+  padding: 9px 18px;
+}
+#evalstudio .taskLine4 .code4 {
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 540;
+  color: var(--secondary);
+}
+#evalstudio .issueName4 .link {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 550;
+  padding: 0 0 4px;
+}
+#evalstudio .issueName4 .link:hover {
+  color: var(--accent);
+}
+#evalstudio .issueName4 small {
+  font-size: 13px;
+  line-height: 1.6;
+}
+#evalstudio .answersLine4 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+#evalstudio .answersLine4 .soft {
+  padding: 8px 15px;
+  color: var(--ink);
+  background: var(--bg);
+}
+#evalstudio .answersLine4 .soft:hover {
+  color: var(--ink);
+  background: var(--surface);
+}
+#evalstudio .page-report .reportBody4 .scroll {
+  border-radius: 0;
+}
+@media (min-width: 961px) and (max-width: 1230px) {
+  #evalstudio .taskLine4 {
+    gap: 10px;
+    grid-template-columns: 44px minmax(0, 1fr) 80px auto;
+    padding: 15px 18px;
+  }
+}
+@media print {
+  #evalstudio .page-report .reportHead4,
+  #evalstudio .page-report .reportControls4,
+  #evalstudio .page-report .answersLine4,
+  #evalstudio .page-report .savedRule4,
+  #evalstudio .page-report .reportCompare4,
+  #evalstudio .page-report .icon {
+    display: none !important;
+  }
+  #evalstudio .page-report .reportBody4,
+  #evalstudio .page-report .printHeading4 {
+    display: block;
+    margin: 13px 0;
+  }
+  #evalstudio .page-report .taskLine4 {
+    break-inside: avoid;
+    grid-template-columns: 46px 1fr 90px;
+    padding: 9px;
+  }
+  #evalstudio .page-report .reportBody4 .scroll,
+  #evalstudio .page-report .reportBody4 .panel {
+    overflow: visible;
+  }
+  #evalstudio .page-report .reportBody4 table {
+    width: 100%;
+    min-width: 0;
+  }
+  #evalstudio .page-report .reportBody4 :is(th, td) {
+    min-width: 0;
+    white-space: normal;
+  }
+  #evalstudio .page-report .reportBody4 table button {
+    white-space: normal;
+    font-size: 11px;
+  }
+}
+@media print {
+  #evalstudio .page-report .reportBody4:nth-last-child(3) > .printHeading4,
+  #evalstudio .page-report .reportBody4:nth-last-child(2) > .printHeading4,
+  #evalstudio .page-report .reportBody4 select {
+    display: none !important;
+  }
+  #evalstudio .page-report > .printHeading4 {
+    font-size: 21px;
+  }
+  #evalstudio .page-report :is(.printHeading4, .panel > header) {
+    break-after: avoid;
+  }
+}
+
+@media (max-height: 790px) and (min-width: 961px) {
+  #evalstudio .page-report {
+    gap: 9px;
+    padding-top: 14px;
+  }
+  #evalstudio .page-report .decision4 {
+    padding-block: 10px;
+  }
+  #evalstudio .page-report .metrics4 .stat4 {
+    padding-block: 8px;
+    gap: 2px;
+  }
+  #evalstudio .page-report .taskLine4 {
+    padding-block: 9px;
+  }
+  #evalstudio .page-report .reportCompare4 {
+    padding: 7px 15px;
+    gap: 2px;
+  }
+}
